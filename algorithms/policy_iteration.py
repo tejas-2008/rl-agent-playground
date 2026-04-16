@@ -33,7 +33,7 @@ def policy_iteration(
 
         if np.array_equal(new_policy, policy):
             if verbose:
-                print(f"\n  ✓ Converged after {it+1} outer iterations.")
+                print(f"\n Converged after {it+1} outer iterations.")
             return new_policy, V, history
 
         policy = new_policy

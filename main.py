@@ -25,7 +25,7 @@ Usage
 import argparse
 import sys
 
-from maps     import GRIDS
+from maps     import GRIDS, randomize_grid
 from game.env import MazeEnv
 from agent    import DPAgent, RandomAgent, Trainer
 
@@ -59,6 +59,9 @@ def parse_args():
         help="Verbose algorithm output")
     p.add_argument("--list-grids",action="store_true",
         help="List available grids and exit")
+    p.add_argument("--randomize", action="store_true",
+        help="Randomize wall/hole positions while keeping START/GOAL fixed")
+    
     return p.parse_args()
 
 
@@ -131,7 +134,12 @@ def main():
         sys.exit(0)
 
     # ── Build environment  (Game Pipeline root) ───────────────────────────────
-    env = MazeEnv(grid=GRIDS[args.grid], gamma=args.gamma, slip_prob=args.slip)
+    if args.randomize:
+        grid = randomize_grid(GRIDS[args.grid], randomize=True)
+    else:
+        grid = GRIDS[args.grid]
+    env = MazeEnv(grid=grid, gamma=args.gamma, slip_prob=args.slip)
+
     print(f"\n{env}")
     print(f"  Start    : {env.start_state}")
     print(f"  Terminals: {env.terminal_states}\n")
